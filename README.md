@@ -1,69 +1,157 @@
-Overview
-This project presents an AI/ML-powered system designed to automatically identify and analyze exoplanets from NASA’s open datasets. Using data from the Kepler and TESS missions, our model classifies celestial objects as habitable or non-habitable while providing insightful visualizations through an interactive web interface.
+<p align="center">
+  <b>Architected with ❤️ by Team Pioneer</b>
+</p>
 
-The tool enables users to upload new data, view total detected planets, candidate exoplanets, and potentially habitable worlds. It also retrains the model dynamically and displays accuracy statistics and interpretability metrics.
+# 🚀 Exoplanet Detection & Habitability Classification
 
-1. Brainstorming & Planning
-Our goal was to combine scientific accuracy with an intuitive interface.
-Key steps:
-A. Selected Kepler and TESS datasets.
-B. Identified crucial planetary and stellar features.
-C. Planned clear visualizations for scientific and public understanding.
-D. Finalized workflow and chosen tech stack (Python ML + Flask).
+![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-2.0-green?style=for-the-badge&logo=flask&logoColor=white)
+![ML](https://img.shields.io/badge/Model-XGBoost-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Maintained-red?style=for-the-badge)
 
-2. Dataset Cleaning & Feature Selection
-Datasets
-Kepler Objects of Interest (KOI)
-TESS Objects of Interest (TOI)
+> **An AI/ML-powered system for discovering & analyzing exoplanets using NASA's Kepler (KOI) & TESS (TOI) datasets.**
 
-Preprocessing
-Removed missing/inconsistent entries.
-Normalized numeric values.
-Encoded “disposition” labels for classification.
-Removed redundant or highly correlated features.
+---
 
-Feature Selected:
-disposition
-orbital_period_days
-transit_duration_hours
-transit_depth_ppm
-planetary_radius_earth_radii
-insolation_flux_earth_flux
-equilibrium_temperature_k
-stellar_effective_temperature_k
-stellar_surface_gravity_log10_cm_s2
-stellar_radius_solar_radii
-right_ascension_decimal_degrees
-declination_decimal_degrees
+## 🔭 Overview
 
-3. Visualizations
 
-Our project includes several powerful visualizations designed to make exoplanet data exploration and model interpretability intuitive and engaging.
+This project presents an **Automated Exoplanet Detection System** that bridges the gap between complex astronomical data and public interpretability. Built on **NASA's Kepler & TESS datasets**, the model classifies celestial objects as **Habitable** or **Non-Habitable** while providing deep interpretability metrics via an interactive web dashboard.
 
-A. Goldilocks Zone Plot (Habitable Zone Visualizer): Displays whether a planet lies inside, outside, or near the habitable zone based on its stellar and orbital properties.
-B. Orbit Map (Star–Planet System Viewer): Provides an interactive circular visualization showing orbital distances from stars, with colors representing habitability status.
-C. Feature Importance Constellation: A radial or constellation-style chart that highlights which features most influence the model’s predictions.
-D. Planetary Profile Dashboard: A radar (spider) chart comparing each planet’s parameters—such as radius, tempertaure, insolation flux, orbital period—with Earth or a habitable baseline.
-E. Feature Pair Explorer: Allows interactive exploration of relationships between any two features through scatter plots.
-F. Prediction Explainability (SHAP Visualization): Uses SHAP force and waterfall plots to explain why the model classified a planet as habitable or non-habitable.
-G. Galactic Map View: Projects discovered planets onto galactic coordinates (Right Ascension and Declination), color-coded by their habitability class.
+### ✨ Key Features
 
-4. Approach & Workflow
-A. Dataset Collection – Merged NASA’s Kepler and TESS datasets.
-B. Data Cleaning – Handled missing values, normalized and aligned key features.
-C. Feature Engineering – Prepared the data for machine learning.
-D. Model Training & Validation – Trained XGBoost and validated performance(86% accuracy).
-E. Integration & Deployment – Connected the model to a Flask backend and deployed with Gunicorn.
+- 🪐 **Advanced Detection** - Classifies exoplanets with high precision using state-of-the-art ML algorithms
+- 📊 **Rich Visualization** - Interactive charts for habitability metrics, feature distributions, and orbital dynamics
+- 📁 **Custom Data Support** - Upload and analyze your own CSV datasets seamlessly
+- 🧠 **Model Explainability** - SHAP & LIME integrations to explain *why* a planet is classified as habitable
+- 🔁 **Adaptive Learning** - Dynamic model retraining capability with new data inputs
+- 🌐 **Web Interface** - Intuitive dashboard for real-time predictions and analysis
 
-5. Tech Stack Used
-A. Backend: The backend was developed using Flask (Python), which manages API endpoints and serves predictions generated by the trained machine learning model.
-B. Frontend: A responsive interface was built using HTML, CSS, and JavaScript, providing users with an interactive and visually appealing experience for uploading data and exploring results.
-C. Machine Learning: The classification model is based on a Random Forest algorithm, stored as a .pkl file for efficient loading and real-time predictions.
-D. Machine Learning Libraries: Scikit-learn was used for model training, evaluation, and preprocessing, while Pandas and NumPy handled data cleaning, merging, and feature engineering.
-E. Visualization Tools: Visualization components were created with Plotly, Seaborn, Matplotlib, and SHAP, enabling dynamic and explanatory charts within the web app.
-F. Deployment: The system is deployed using Render, which serves the Flask app in a production environment, ensuring performance and reliability.
-G. Version Control: Git and GitHub were used for collaborative development, version tracking, and repository management throughout the hackathon.
+---
 
-Steps to execute:
+## ⚙️ System Architecture
+
+Our pipeline transforms raw astronomical data into actionable insights through a multi-stage process:
+
+```mermaid
+graph TD
+    A[📡 NASA Datasets] -->|Ingest KOI & TOI| B(🧹 Data Cleaning)
+    B --> C{⚙️ Feature Engineering}
+    C -->|Extract| D[Radius, Flux, Temp, Gravity]
+    D --> E[🤖 Model Training XGBoost/RF]
+    E --> F[💾 Serialize .pkl Model]
+    F --> G[🌐 Flask Backend]
+    G --> H[🖥️ Interactive Web UI]
+```
+
+### 🔄 Workflow Pipeline
+
+1. **Data Ingestion** - Automated fetching from NASA's Kepler and TESS archives
+2. **Preprocessing** - Cleaning, normalization, and feature extraction
+3. **Model Training** - XGBoost ensemble with hyperparameter optimization
+4. **Prediction & Analysis** - Real-time classification with confidence scores
+5. **Visualization** - Interactive charts and explainability reports
+
+---
+
+## 📂 Datasets
+
+We combine data from two of NASA's most successful planet-hunting missions:
+
+| Dataset | Full Name | Purpose |
+| :--- | :--- | :--- |
+| **KOI** | Kepler Objects of Interest | Primary source of planetary candidates. |
+| **TOI** | TESS Objects of Interest | New candidates from the Transiting Exoplanet Survey Satellite. |
+
+---
+
+## 🛠 Data Pipeline
+
+### Preprocessing
+
+- ✅ **Null Handling:** Removal of inconsistent records
+- ✅ **Normalization:** Scaling numerical ranges for model stability
+- ✅ **Label Encoding:** Converting categorical classifications
+- ✅ **Outlier Detection:** Statistical filtering of anomalous data points
+
+### 🔑 Key Features Used
+
+The model relies on specific stellar and planetary parameters:
+
+- `orbital_period_days`
+- `planetary_radius_earth_radii`
+- `insolation_flux_earth_flux`
+- `equilibrium_temperature_k`
+- `stellar_surface_gravity`
+
+---
+
+## 📊 Visualizations
+
+Our dashboard includes **7+ custom visualizations** to demystify the data:
+
+1. 🌍 **Goldilocks Zone Plot**: Is the planet too hot, too cold, or just right?
+2. 🌀 **Orbit Map**: Circular orbit simulation with habitability color-coding
+3. ⭐ **Feature Constellation**: Radial plot of influential features
+4. 🛰 **Planetary Profile**: Radar chart comparing candidates to **Earth**
+5. 🧠 **SHAP Explainability**: Waterfall plots revealing model decision logic
+
+---
+
+## 🧰 Tech Stack
+
+<p align="left">
+<img src="https://img.shields.io/badge/Backend-Flask-000000?style=flat&logo=flask&logoColor=white" />
+<img src="https://img.shields.io/badge/ML-Scikit_Learn-F7931E?style=flat&logo=scikit-learn&logoColor=white" />
+<img src="https://img.shields.io/badge/Data-Pandas-150458?style=flat&logo=pandas&logoColor=white" />
+<img src="https://img.shields.io/badge/Vis-Plotly-3F4F75?style=flat&logo=plotly&logoColor=white" />
+<img src="https://img.shields.io/badge/Frontend-HTML5%20%2F%20CSS3-E34F26?style=flat&logo=html5&logoColor=white" />
+<img src="https://img.shields.io/badge/Deployment-Render-46E3B7?style=flat&logo=render&logoColor=white" />
+</p>
+
+---
+
+## 👥 Contributors
+
+This project was developed by **Team Pioneer**.
+
+| Team Member | Role | Key Contributions |
+| :--- | :--- | :--- |
+| *Ganesh Singh* | *Lead Developer & System Architect* | • End-to-End ML Pipeline Development<br>• Backend Logic & Flask Integration<br>• Core Algorithm Optimization<br>• System Integration & Deployment |
+| *Nideesh Kayal* | Development Support | • Contributed feature-level enhancements<br>• Assisted during integration & refinement stages |
+| *Yohaan Khan* | Concept Advisor & Technical Assistance | • Provided suggestions that supported decision making<br>• Helped in guiding development discussions and team flow |
+| *Mansi More* | Research Lead & Content Documentarian | • Led research on exoplanetary datasets and NASA references<br>• Built structured documentation and scientific write-ups<br>• Helped bridge technical output into clear presentation material |
+| *Gayatri* | Research & Analysis Contributor | • Assisted in understanding planetary parameters and habitability context<br>• Supported learning consolidation and documentation improvement<br>• Actively participated in research-oriented discussions |
+| *Tanisha* | Research, Communication & Coordination Support | • Helped maintain team communication and task sync<br>• Contributed to research interpretation and summary notes<br>• Played a supportive role in collaborative workflow and delivery |
+
+---
+
+## 🔌 Local Setup
+
+Follow these steps to get the project running on your machine.
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/Mansi-2703/exo_classifier.git
+```
+
+**2. Install dependencies**
+
+```bash
 pip install -r requirements.txt
+```
+
+**3. Run the application**
+
+```bash
 python app.py
+```
+
+**4. Access the Dashboard**
+
+Open your browser and navigate to:
+
+```
+http://localhost:5000
+```
